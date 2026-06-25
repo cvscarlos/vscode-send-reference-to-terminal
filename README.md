@@ -1,70 +1,63 @@
-# Send Selection to Terminal
+# Send to Terminal
 
-Quickly send file paths and code selections to your integrated terminal with formatted references including line numbers.
+**Drop a precise code reference into your terminal with one keystroke.** Perfect for AI coding assistants like Claude Code, Cursor, and Copilot CLI that understand `@file#Lstart-end` references.
 
-## Features
+Select some code, hit `Alt+Cmd+K`, and `@src/extension.ts#L10-20` lands in your terminal — ready to paste into a prompt, a commit message, or a code-review note. No copying paths by hand. No counting line numbers.
 
-This extension provides two commands to streamline your workflow when working with AI assistants, documentation, or command-line tools:
+## Why you'll like it
 
-### Send Selection to Terminal
+- **One smart key, two behaviors.** Selection? You get the path _and_ the line range. Nothing selected? You get just the file path. Same shortcut, no thinking required.
+- **Built for AI pair-programming.** The `@path#L10-20` format is exactly what modern AI coding tools expect. Point your assistant at the right code instantly.
+- **Never executes.** Text is _typed_ into the terminal, not run — append it to a command, or send it as-is. You stay in control.
+- **Zero config, zero clutter.** No settings to tweak, no panels, no noise. It does one thing well.
+- **One-keystroke shortcut.** `Alt+Cmd+K` (macOS) / `Ctrl+Alt+K` (Windows/Linux). Using the Claude Code extension? It claims the same binding — see [Using the Claude Code extension?](#using-the-claude-code-extension) below to resolve it.
 
-Send the current file path with selected line numbers to the terminal in the format `@path/to/file.ts#L10-20`.
+## How it works
 
-- **Command**: `Send Selection to Terminal`
-- **Default Keybinding**: `Ctrl+L` (Windows/Linux) or `Cmd+L` (macOS)
-- **Format**: `@relative/path/to/file.ext#L{start}-{end}`
-  - Single line: `@src/extension.ts#L42`
-  - Multiple lines: `@src/extension.ts#L10-20`
+| You do this                            | You get this               |
+| -------------------------------------- | -------------------------- |
+| Select lines 10–20, press the shortcut | `@src/extension.ts#L10-20` |
+| Select a single line                   | `@src/extension.ts#L42`    |
+| Select nothing                         | `@src/extension.ts`        |
 
-### Send File Path to Terminal
+The reference is relative to your workspace folder and sent to the active terminal (a new one opens if none is running).
 
-Send just the current file path to the terminal in the format `@path/to/file.ts`.
+## Get started
 
-- **Command**: `Send File Path to Terminal`
-- **Default Keybinding**: `Ctrl+Shift+L` (Windows/Linux) or `Cmd+Shift+L` (macOS)
-- **Format**: `@relative/path/to/file.ext`
-  - Example: `@src/extension.ts`
+1. Install the extension.
+2. Open any file in your workspace.
+3. _(Optional)_ Select the lines you want to reference.
+4. Press `Alt+Cmd+K` (macOS) or `Ctrl+Alt+K` (Windows/Linux) — or run **Send to Terminal** from the Command Palette.
 
-## Use Cases
+Want a different shortcut? Rebind **Send to Terminal** in VS Code's Keyboard Shortcuts.
 
-- Reference code when chatting with AI coding assistants
-- Quickly copy file paths for documentation
-- Create file references for code review comments
-- Share precise code locations with teammates
+## Using the Claude Code extension?
 
-## Usage
+The Claude Code extension binds `Alt+Cmd+K` to its own command (`claude-code.insertAtMentioned`), and it takes precedence — so the shortcut may do nothing for this extension until you resolve the overlap. Two options:
 
-1. Open a file in your workspace
-2. (Optional) Select the lines of code you want to reference
-3. Press the keyboard shortcut or run the command from the Command Palette
-4. The formatted reference appears in your terminal ready to use
+**Option A — free up `Alt+Cmd+K` for this extension.** Open the Command Palette → **Preferences: Open Keyboard Shortcuts (JSON)** and add:
 
-The text is sent to the terminal **without executing**, so you can append it to your current command or use it as needed.
+```json
+{
+	"key": "alt+cmd+k",
+	"command": "-claude-code.insertAtMentioned",
+	"when": "editorTextFocus"
+}
+```
+
+The leading `-` removes Claude Code's binding, leaving `Alt+Cmd+K` for **Send to Terminal**.
+
+**Option B — pick a different shortcut** for **Send to Terminal** in the Keyboard Shortcuts editor and leave Claude Code's binding untouched.
 
 ## Requirements
 
-- VS Code version 1.105.0 or higher
-- An active workspace folder
+- VS Code 1.105.0 or newer
+- An open workspace folder
 
-## Extension Settings
+## Credits
 
-This extension does not contribute any settings. The keybindings can be customized in your VS Code keyboard shortcuts.
-
-## Known Issues
-
-None at this time. Please report issues on the GitHub repository.
-
-## Release Notes
-
-### 0.0.1
-
-Initial release of Send Selection to Terminal:
-- Send file selection with line numbers to terminal
-- Send file path to terminal
-- Configurable keyboard shortcuts
-
----
+Based on [Send Selection to Terminal](https://github.com/bryceremick/send_selection_to_terminal_extension) by [Bryce Remick](https://github.com/bryceremick) — thanks for the original work.
 
 ## License
 
-MIT
+[MIT](./LICENSE)
