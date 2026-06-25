@@ -14,25 +14,15 @@
   "contributes": {
     "commands": [
       {
-        "command": "send-selection-to-terminal-extension.sendSelectionToTerminal",
-        "title": "Send Selection to Terminal"
-      },
-      {
-        "command": "send-selection-to-terminal-extension.sendFilePathToTerminal",
-        "title": "Send File Path to Terminal"
+        "command": "vscode-send-to-terminal.sendToTerminal",
+        "title": "Send to Terminal"
       }
     ],
     "keybindings": [
       {
-        "command": "send-selection-to-terminal-extension.sendSelectionToTerminal",
-        "key": "ctrl+L",
-        "mac": "cmd+L",
-        "when": "editorTextFocus"
-      },
-      {
-        "command": "send-selection-to-terminal-extension.sendFilePathToTerminal",
-        "key": "ctrl+shift+L",
-        "mac": "cmd+shift+L",
+        "command": "vscode-send-to-terminal.sendToTerminal",
+        "key": "ctrl+alt+k",
+        "mac": "alt+cmd+k",
         "when": "editorTextFocus"
       }
     ]

@@ -3,43 +3,14 @@
 import * as vscode from 'vscode';
 
 /**
- * Gets the active file selection and formats it as @path#L{start}-{end}
- * @returns Formatted string or undefined if no valid selection
+ * Builds the reference for the active editor.
+ * With a selection: `@path#L{start}` or `@path#L{start}-{end}`.
+ * Without a selection: `@path` (no line numbers).
+ * Files inside a workspace get a relative path; files outside (or when there's
+ * no workspace) fall back to the absolute path.
+ * @returns Formatted string, or undefined if there's no valid file
  */
-function getActiveFileSelection(): string | undefined {
-	const basePath = getActiveFilePath();
-	if (basePath === undefined) {
-		return undefined;
-	}
-
-	const editor = vscode.window.activeTextEditor;
-	if (!editor) {
-		return undefined;
-	}
-
-	const selection = editor.selection;
-	if (selection.isEmpty) {
-		vscode.window.showWarningMessage('No text selected');
-		return undefined;
-	}
-
-	// Convert to 1-based line numbers
-	const startLine = selection.start.line + 1;
-	const endLine = selection.end.line + 1;
-
-	// Format the string
-	if (startLine === endLine) {
-		return `${basePath}#L${startLine}`;
-	} else {
-		return `${basePath}#L${startLine}-${endLine}`;
-	}
-}
-
-/**
- * Gets the active file's relative path formatted as @path
- * @returns Formatted string or undefined if no valid file
- */
-function getActiveFilePath(): string | undefined {
+function getReference(): string | undefined {
 	const editor = vscode.window.activeTextEditor;
 	if (!editor) {
 		vscode.window.showWarningMessage('No active editor');
@@ -47,61 +18,56 @@ function getActiveFilePath(): string | undefined {
 	}
 
 	const document = editor.document;
-	const workspaceFolder = vscode.workspace.getWorkspaceFolder(document.uri);
-	if (!workspaceFolder) {
-		vscode.window.showWarningMessage('No workspace folder found');
-		return undefined;
+	// asRelativePath returns the absolute path when the file isn't under any
+	// workspace folder, so this works both inside and outside the workspace.
+	const path = `@${vscode.workspace.asRelativePath(document.uri)}`;
+
+	const selection = editor.selection;
+	if (selection.isEmpty) {
+		return path;
 	}
 
-	const relativePath = vscode.workspace.asRelativePath(document.uri);
-	return `@${relativePath}`;
+	// Convert to 1-based line numbers
+	const startLine = selection.start.line + 1;
+	const endLine = selection.end.line + 1;
+
+	return startLine === endLine ? `${path}#L${startLine}` : `${path}#L${startLine}-${endLine}`;
 }
 
 /**
- * Sends text to the active terminal without executing it
+ * Sends text to the terminal without executing it. Targets the most recently
+ * used terminal (the one you last focused), falling back to the newest open
+ * terminal, then creating one if none exist.
  * @param text The text to send to the terminal
  */
 function sendTextToTerminal(text: string): void {
-	let terminal = vscode.window.activeTerminal;
-	if (!terminal) {
-		terminal = vscode.window.createTerminal();
-	}
-	
-	// Send text without executing (false parameter is crucial)
-	terminal.sendText(text, false);
+	const terminal =
+		vscode.window.activeTerminal ??
+		vscode.window.terminals.at(-1) ??
+		vscode.window.createTerminal();
+
+	// Send the reference without executing (false), with a trailing space so the
+	// user can immediately type or paste after it on the command line.
+	terminal.sendText(`${text} `, false);
+	// Reveal and focus the terminal so the user can keep typing there.
 	terminal.show();
 }
 
 // This method is called when your extension is activated
 // Your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext): void {
-	console.log('Send Selection to Terminal extension is now active!');
-
-	// Register the command to send selection to terminal
-	const sendSelectionDisposable = vscode.commands.registerCommand(
-		'send-selection-to-terminal-extension.sendSelectionToTerminal',
+	const disposable = vscode.commands.registerCommand(
+		'vscode-send-to-terminal.sendToTerminal',
 		() => {
-			const formattedSelection = getActiveFileSelection();
-			if (formattedSelection === undefined) {
+			const reference = getReference();
+			if (reference === undefined) {
 				return;
 			}
-			sendTextToTerminal(formattedSelection);
+			sendTextToTerminal(reference);
 		}
 	);
 
-	// Register the command to send file path to terminal
-	const sendFilePathDisposable = vscode.commands.registerCommand(
-		'send-selection-to-terminal-extension.sendFilePathToTerminal',
-		() => {
-			const formattedPath = getActiveFilePath();
-			if (formattedPath === undefined) {
-				return;
-			}
-			sendTextToTerminal(formattedPath);
-		}
-	);
-
-	context.subscriptions.push(sendSelectionDisposable, sendFilePathDisposable);
+	context.subscriptions.push(disposable);
 }
 
 // This method is called when your extension is deactivated
