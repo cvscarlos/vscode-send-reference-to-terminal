@@ -1,9 +1,9 @@
 {
-	"name": "vscode-send-to-terminal",
-	"displayName": "Send to Terminal",
+	"name": "send-reference-to-terminal",
+	"displayName": "Send Reference to Terminal",
 	"description": "Send selected code from the VS Code editor to the integrated terminal",
 	"version": "1.0.0",
-	"publisher": "cvscarlos",
+	"publisher": "nokotata",
 	"icon": "images/icon.png",
 	"license": "MIT",
 	"repository": {
