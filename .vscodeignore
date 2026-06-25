@@ -1,11 +1,22 @@
-.vscode/**
-.vscode-test/**
+# Source & build tooling
 src/**
-.gitignore
-.yarnrc
-vsc-extension-quickstart.md
+out/test/**
+**/*.ts
+**/*.map
 **/tsconfig.json
 **/eslint.config.mjs
-**/*.map
-**/*.ts
+.prettierrc.json
+.prettierignore
+.nvmrc
+
+# Editor / test / dev dirs
+.vscode/**
+.vscode-test/**
 **/.vscode-test.*
+.fallow/**
+tmp/**
+
+# Repo metadata not needed in the package
+.gitignore
+.yarnrc
+images/icon.svg

@@ -1,8 +1,12 @@
-out
-dist
-node_modules
+# Folders
 .vscode-test/
-*.vsix
+dist/
+node_modules/
+out/
+tmp/
 
-CLAUDE.md
+# Files
+.DS_Store
+*.vsix
 AGENTS.md
+CLAUDE.md
