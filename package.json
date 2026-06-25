@@ -1,56 +1,64 @@
 {
-  "name": "vscode-send-to-terminal",
-  "displayName": "Send to Terminal",
-  "description": "Send selected code from the VS Code editor to the integrated terminal",
-  "version": "1.0.0",
-  "publisher": "cvscarlos",
-  "icon": "images/icon.png",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/cvscarlos/vscode-send-to-terminal.git"
-  },
-  "engines": {
-    "vscode": "^1.105.0"
-  },
-  "categories": [
-    "Other"
-  ],
-  "activationEvents": [],
-  "main": "./out/extension.js",
-  "contributes": {
-    "commands": [
-      {
-        "command": "vscode-send-to-terminal.sendToTerminal",
-        "title": "Send to Terminal"
-      }
-    ],
-    "keybindings": [
-      {
-        "command": "vscode-send-to-terminal.sendToTerminal",
-        "key": "ctrl+alt+k",
-        "mac": "alt+cmd+k",
-        "when": "editorTextFocus"
-      }
-    ]
-  },
-  "scripts": {
-    "vscode:prepublish": "npm run compile",
-    "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./",
-    "pretest": "npm run compile && npm run lint",
-    "lint": "eslint src",
-    "test": "vscode-test"
-  },
-  "devDependencies": {
-    "@types/vscode": "^1.105.0",
-    "@types/mocha": "^10.0.10",
-    "@types/node": "22.x",
-    "@typescript-eslint/eslint-plugin": "^8.45.0",
-    "@typescript-eslint/parser": "^8.45.0",
-    "eslint": "^9.36.0",
-    "typescript": "^5.9.3",
-    "@vscode/test-cli": "^0.0.11",
-    "@vscode/test-electron": "^2.5.2"
-  }
+	"name": "vscode-send-to-terminal",
+	"displayName": "Send to Terminal",
+	"description": "Send selected code from the VS Code editor to the integrated terminal",
+	"version": "1.0.0",
+	"publisher": "cvscarlos",
+	"icon": "images/icon.png",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/cvscarlos/vscode-send-to-terminal.git"
+	},
+	"engines": {
+		"vscode": "^1.105.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"activationEvents": [],
+	"main": "./out/extension.js",
+	"contributes": {
+		"commands": [
+			{
+				"command": "vscode-send-to-terminal.sendToTerminal",
+				"title": "Send to Terminal"
+			}
+		],
+		"keybindings": [
+			{
+				"command": "vscode-send-to-terminal.sendToTerminal",
+				"key": "ctrl+alt+k",
+				"mac": "alt+cmd+k",
+				"when": "editorTextFocus"
+			}
+		]
+	},
+	"scripts": {
+		"vscode:prepublish": "npm run compile",
+		"clean": "rm -rf out",
+		"compile": "tsc -p ./",
+		"watch": "tsc -watch -p ./",
+		"lint": "eslint src",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"pretest": "npm run compile && npm run lint",
+		"test": "vscode-test",
+		"package": "vsce package --out tmp/",
+		"publish": "vsce publish"
+	},
+	"devDependencies": {
+		"@types/mocha": "^10.0.10",
+		"@types/node": "22.x",
+		"@types/vscode": "^1.105.0",
+		"@typescript-eslint/eslint-plugin": "^8.62.0",
+		"@typescript-eslint/parser": "^8.62.0",
+		"@vscode/test-cli": "^0.0.15",
+		"@vscode/test-electron": "^3.0.0",
+		"@vscode/vsce": "^3.9.2",
+		"eslint": "^10.5.0",
+		"eslint-config-prettier": "^10.1.8",
+		"prettier": "^3.8.4",
+		"typescript": "^5.9.3"
+	}
 }
