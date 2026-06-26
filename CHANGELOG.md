@@ -2,7 +2,7 @@
 
 All notable changes to this extension are documented here.
 
-## [Unreleased]
+## [1.2.0]
 
 - Works from the terminal: the shortcut now fires while the integrated terminal is focused, using the last active editor — no need to click back into the editor first.
 - Renamed the command id to `send-reference-to-terminal.sendToTerminal` to match the extension. Custom keybindings pointing at the old id need updating; the default keybinding is unaffected.
