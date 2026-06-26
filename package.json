@@ -16,6 +16,13 @@
 	"categories": [
 		"Other"
 	],
+	"keywords": [
+		"terminal",
+		"file reference",
+		"line numbers",
+		"claude code",
+		"ai"
+	],
 	"activationEvents": [],
 	"main": "./out/extension.js",
 	"contributes": {
