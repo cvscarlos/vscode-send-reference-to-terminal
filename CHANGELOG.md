@@ -2,6 +2,11 @@
 
 All notable changes to this extension are documented here.
 
+## [1.1.0]
+
+- Clickable terminal links: references printed in the terminal (`@path#L10-20`) now open the file at that line when clicked.
+- Renamed display name to **Send Reference to Terminal** and aligned the command title.
+
 ## [1.0.0]
 
 - Single smart **Send to Terminal** command: sends the file path with line numbers when text is selected, or just the file path when nothing is selected.

@@ -9,6 +9,7 @@ Select some code, hit `Alt+Cmd+K`, and `@src/extension.ts#L10-20` lands in your 
 - **One smart key, two behaviors.** Selection? You get the path _and_ the line range. Nothing selected? You get just the file path. Same shortcut, no thinking required.
 - **Built for AI pair-programming.** The `@path#L10-20` format is exactly what modern AI coding tools expect. Point your assistant at the right code instantly.
 - **Never executes.** Text is _typed_ into the terminal, not run — append it to a command, or send it as-is. You stay in control.
+- **Clickable both ways.** References printed in the terminal become clickable links — click one to jump straight back to the file at that line.
 - **Zero config, zero clutter.** No settings to tweak, no panels, no noise. It does one thing well.
 - **One-keystroke shortcut.** `Alt+Cmd+K` (macOS) / `Ctrl+Alt+K` (Windows/Linux). Using the Claude Code extension? It claims the same binding — see [Using the Claude Code extension?](#using-the-claude-code-extension) below to resolve it.
 

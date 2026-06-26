@@ -53,6 +53,56 @@ function sendTextToTerminal(text: string): void {
 	terminal.show();
 }
 
+// Matches the references this extension prints, e.g. `@src/extension.ts#L10-20`
+// or `@src/extension.ts`. Group 1 = path, group 2 = (optional) start line.
+const REFERENCE_PATTERN = /@([^\s#]+)(?:#L(\d+)(?:-\d+)?)?/g;
+
+interface ReferenceLink extends vscode.TerminalLink {
+	path: string;
+	line?: number;
+}
+
+/**
+ * Makes the `@path#L..` references clickable in the terminal: clicking one opens
+ * the file at the referenced line, so the send-to-terminal round-trip is two-way.
+ */
+const referenceLinkProvider: vscode.TerminalLinkProvider<ReferenceLink> = {
+	provideTerminalLinks(context) {
+		const links: ReferenceLink[] = [];
+		for (const match of context.line.matchAll(REFERENCE_PATTERN)) {
+			links.push({
+				startIndex: match.index,
+				length: match[0].length,
+				tooltip: 'Open file',
+				path: match[1],
+				line: match[2] ? Number(match[2]) : undefined,
+			});
+		}
+		return links;
+	},
+	async handleTerminalLink(link) {
+		const folders = vscode.workspace.workspaceFolders;
+		const isAbsolute = link.path.startsWith('/') || /^[a-zA-Z]:[\\/]/.test(link.path);
+		// ponytail: relative refs resolve against the first workspace root — fine
+		// for single-root, may pick the wrong folder in a multi-root workspace.
+		const uri = isAbsolute
+			? vscode.Uri.file(link.path)
+			: folders?.length
+				? vscode.Uri.joinPath(folders[0].uri, link.path)
+				: undefined;
+		if (!uri) {
+			return;
+		}
+
+		const editor = await vscode.window.showTextDocument(uri);
+		if (link.line !== undefined) {
+			const pos = new vscode.Position(link.line - 1, 0);
+			editor.selection = new vscode.Selection(pos, pos);
+			editor.revealRange(new vscode.Range(pos, pos), vscode.TextEditorRevealType.InCenter);
+		}
+	},
+};
+
 // This method is called when your extension is activated
 // Your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext): void {
@@ -67,7 +117,10 @@ export function activate(context: vscode.ExtensionContext): void {
 		}
 	);
 
-	context.subscriptions.push(disposable);
+	context.subscriptions.push(
+		disposable,
+		vscode.window.registerTerminalLinkProvider(referenceLinkProvider)
+	);
 }
 
 // This method is called when your extension is deactivated
