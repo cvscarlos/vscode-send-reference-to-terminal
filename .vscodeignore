@@ -1,6 +1,6 @@
 # Source & build tooling
 src/**
-out/test/**
+out/**/*.test.js
 **/*.ts
 **/*.map
 **/tsconfig.json
