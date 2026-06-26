@@ -21,16 +21,16 @@
 	"contributes": {
 		"commands": [
 			{
-				"command": "vscode-send-to-terminal.sendToTerminal",
+				"command": "send-reference-to-terminal.sendToTerminal",
 				"title": "Send Reference to Terminal"
 			}
 		],
 		"keybindings": [
 			{
-				"command": "vscode-send-to-terminal.sendToTerminal",
+				"command": "send-reference-to-terminal.sendToTerminal",
 				"key": "ctrl+alt+k",
 				"mac": "alt+cmd+k",
-				"when": "editorTextFocus"
+				"when": "editorTextFocus || terminalFocus"
 			}
 		]
 	},

@@ -1,17 +1,16 @@
-// The module 'vscode' contains the VS Code extensibility API
-// Import the module and reference it with the alias vscode in your code below
 import * as vscode from 'vscode';
 
+// Last editor that held focus. activeTextEditor is undefined while the terminal
+// is focused, so we remember this to let the command work from the terminal too.
+let lastActiveEditor: vscode.TextEditor | undefined = vscode.window.activeTextEditor;
+
 /**
- * Builds the reference for the active editor.
- * With a selection: `@path#L{start}` or `@path#L{start}-{end}`.
- * Without a selection: `@path` (no line numbers).
- * Files inside a workspace get a relative path; files outside (or when there's
- * no workspace) fall back to the absolute path.
- * @returns Formatted string, or undefined if there's no valid file
+ * Builds the reference for the active (or last active) editor:
+ * `@path#L{start}-{end}` with a selection, `@path` without one.
+ * @returns the reference, or undefined when there's no editor
  */
 function getReference(): string | undefined {
-	const editor = vscode.window.activeTextEditor;
+	const editor = vscode.window.activeTextEditor ?? lastActiveEditor;
 	if (!editor) {
 		vscode.window.showWarningMessage('No active editor');
 		return undefined;
@@ -46,10 +45,8 @@ function sendTextToTerminal(text: string): void {
 		vscode.window.terminals.at(-1) ??
 		vscode.window.createTerminal();
 
-	// Send the reference without executing (false), with a trailing space so the
-	// user can immediately type or paste after it on the command line.
+	// Trailing space lets the user keep typing after the reference; false = don't run it.
 	terminal.sendText(`${text} `, false);
-	// Reveal and focus the terminal so the user can keep typing there.
 	terminal.show();
 }
 
@@ -95,19 +92,19 @@ const referenceLinkProvider: vscode.TerminalLinkProvider<ReferenceLink> = {
 		}
 
 		const editor = await vscode.window.showTextDocument(uri);
-		if (link.line !== undefined) {
-			const pos = new vscode.Position(link.line - 1, 0);
-			editor.selection = new vscode.Selection(pos, pos);
-			editor.revealRange(new vscode.Range(pos, pos), vscode.TextEditorRevealType.InCenter);
+		if (link.line === undefined) {
+			return;
 		}
+
+		const pos = new vscode.Position(link.line - 1, 0);
+		editor.selection = new vscode.Selection(pos, pos);
+		editor.revealRange(new vscode.Range(pos, pos), vscode.TextEditorRevealType.InCenter);
 	},
 };
 
-// This method is called when your extension is activated
-// Your extension is activated the very first time the command is executed
 export function activate(context: vscode.ExtensionContext): void {
 	const disposable = vscode.commands.registerCommand(
-		'vscode-send-to-terminal.sendToTerminal',
+		'send-reference-to-terminal.sendToTerminal',
 		() => {
 			const reference = getReference();
 			if (reference === undefined) {
@@ -117,11 +114,17 @@ export function activate(context: vscode.ExtensionContext): void {
 		}
 	);
 
+	const editorTracker = vscode.window.onDidChangeActiveTextEditor((editor) => {
+		if (editor) {
+			lastActiveEditor = editor;
+		}
+	});
+
 	context.subscriptions.push(
 		disposable,
+		editorTracker,
 		vscode.window.registerTerminalLinkProvider(referenceLinkProvider)
 	);
 }
 
-// This method is called when your extension is deactivated
 export function deactivate(): void {}
