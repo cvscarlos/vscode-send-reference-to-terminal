@@ -8,7 +8,7 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/cvscarlos/vscode-send-to-terminal.git"
+		"url": "https://github.com/cvscarlos/vscode-send-reference-to-terminal.git"
 	},
 	"engines": {
 		"vscode": "^1.105.0"
@@ -22,7 +22,7 @@
 		"commands": [
 			{
 				"command": "vscode-send-to-terminal.sendToTerminal",
-				"title": "Send to Terminal"
+				"title": "Send Reference to Terminal"
 			}
 		],
 		"keybindings": [

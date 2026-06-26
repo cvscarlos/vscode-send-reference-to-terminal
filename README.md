@@ -1,4 +1,4 @@
-# Send to Terminal
+# Send Reference to Terminal
 
 **Drop a precise code reference into your terminal with one keystroke.** Perfect for AI coding assistants like Claude Code, Cursor, and Copilot CLI that understand `@file#Lstart-end` references.
 
@@ -27,9 +27,9 @@ The reference is relative to your workspace folder and sent to the active termin
 1. Install the extension.
 2. Open any file in your workspace.
 3. _(Optional)_ Select the lines you want to reference.
-4. Press `Alt+Cmd+K` (macOS) or `Ctrl+Alt+K` (Windows/Linux) — or run **Send to Terminal** from the Command Palette.
+4. Press `Alt+Cmd+K` (macOS) or `Ctrl+Alt+K` (Windows/Linux) — or run **Send Reference to Terminal** from the Command Palette.
 
-Want a different shortcut? Rebind **Send to Terminal** in VS Code's Keyboard Shortcuts.
+Want a different shortcut? Rebind **Send Reference to Terminal** in VS Code's Keyboard Shortcuts.
 
 ## Using the Claude Code extension?
 
@@ -45,9 +45,9 @@ The Claude Code extension binds `Alt+Cmd+K` to its own command (`claude-code.ins
 }
 ```
 
-The leading `-` removes Claude Code's binding, leaving `Alt+Cmd+K` for **Send to Terminal**.
+The leading `-` removes Claude Code's binding, leaving `Alt+Cmd+K` for **Send Reference to Terminal**.
 
-**Option B — pick a different shortcut** for **Send to Terminal** in the Keyboard Shortcuts editor and leave Claude Code's binding untouched.
+**Option B — pick a different shortcut** for **Send Reference to Terminal** in the Keyboard Shortcuts editor and leave Claude Code's binding untouched.
 
 ## Requirements
 
